@@ -1,6 +1,4 @@
-﻿using System.Collections;
-
-namespace RockPaperScissors.WebApp.Game
+﻿namespace RockPaperScissors.WebApp.Game
 {
     public class GameRules
     {
@@ -13,8 +11,28 @@ namespace RockPaperScissors.WebApp.Game
 
         public GameResult GetGameResult(Move left, Move right)
         {
-            int leftIndex = moves.IndexOf(left);
-            int rightIndex = moves.IndexOf(right);
+            int leftIndex = GetMoveIndex(left);
+            int rightIndex = GetMoveIndex(right);
+            return GetGameResultByIndex(leftIndex, rightIndex);
+        }
+
+        public IEnumerable<Move> GetMovesWithWinOrder()
+        {
+            return moves.AsReadOnly();
+        }
+
+        private int GetMoveIndex(Move move)
+        {
+            int index = moves.IndexOf(move);
+            if (index == -1)
+            {
+                throw new ArgumentException($"No such move {move} in game rules.");
+            }
+            return index;
+        }
+
+        private GameResult GetGameResultByIndex(int leftIndex, int rightIndex)
+        {
             GameResult result;
             if (leftIndex - rightIndex == 1 || leftIndex + 1 == moves.Count && rightIndex == 0)
             {
@@ -29,11 +47,6 @@ namespace RockPaperScissors.WebApp.Game
                 result = GameResult.Draw;
             }
             return result;
-        }
-
-        public IEnumerable<Move> GetMovesWithWinOrder()
-        {
-            return moves.AsReadOnly();
         }
     }
 }

@@ -2,19 +2,22 @@
 {
     public class GameSession
     {
+        public readonly Move BotMove;
+
         private readonly Bot bot;
+
         private readonly GameRules rules;
 
-        public GameSession(Bot bot, GameRules rules)
+        public GameSession(GameRules rules)
         {
-            this.bot = bot;
             this.rules = rules;
+            bot = new Bot(rules);
+            BotMove = bot.MakeMove();
         }
 
         public GameResult PlayWithBot(PlayerChoice choice)
         {
-            var botMove = bot.MakeMove();
-            return rules.GetGameResult(choice.Move, botMove);
+            return rules.GetGameResult(choice.Move, BotMove);
         }
     }
 }

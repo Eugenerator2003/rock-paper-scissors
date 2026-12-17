@@ -7,7 +7,7 @@ using RockPaperScissors.WebApp.Services;
 namespace RockPaperScissors.WebApp.Controllers
 {
     [ApiController]
-    [Route("/api/{controller}")]
+    [Route("api/[controller]/[action]")]
     public class GameController : ControllerBase
     {
         private readonly GameSessionStore sessionStore;
@@ -37,7 +37,7 @@ namespace RockPaperScissors.WebApp.Controllers
             var session = createResult.Session;
             var encryptionResult = moveEncryptor.EncryptMove(session.BotMove);
             secretKeyStore.StoreKey(sessionGuid, encryptionResult.SecretKey);
-            return new StartResultDto(encryptionResult.Hmac);
+            return new StartResultDto(sessionGuid, encryptionResult.Hmac);
         }
 
         [HttpPost]

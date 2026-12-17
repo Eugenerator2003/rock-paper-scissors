@@ -1,6 +1,6 @@
 ﻿namespace RockPaperScissors.WebApp.DTOs
 {
-    public record class StartResultDto(string Hmac)
+    public record class StartResultDto(Guid Guid, string Hmac)
     {
     }
 }

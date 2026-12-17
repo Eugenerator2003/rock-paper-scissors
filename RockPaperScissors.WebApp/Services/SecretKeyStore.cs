@@ -19,7 +19,7 @@ namespace RockPaperScissors.WebApp.Services
             salts.TryAdd(guid, salt);
         }
 
-        public string? RemoveKey(Guid guid)
+        public string? PopKey(Guid guid)
         {
             salts.Remove(guid, out var salt);
             return salt;

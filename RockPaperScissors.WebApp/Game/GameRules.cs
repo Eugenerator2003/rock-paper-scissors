@@ -7,7 +7,7 @@
         public GameRules(IEnumerable<Move> orderedMoves)
         {
             var movesList = orderedMoves.ToList();
-            if (movesList.Count < 3 || movesList.Count % 2 != 0)
+            if (movesList.Count < 3 || movesList.Count % 2 != 1)
             {
                 throw new ArgumentException("Moves count must be greater or equal to 3 and odd.");
             }

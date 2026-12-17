@@ -4,15 +4,20 @@
     {
         private readonly List<Move> moves;
 
-        public GameRules(Move[] orderedMoves)
+        public GameRules(IEnumerable<Move> orderedMoves)
         {
-            moves = new List<Move>(orderedMoves);
+            var movesList = orderedMoves.ToList();
+            if (movesList.Count < 3 || movesList.Count % 2 != 0)
+            {
+                throw new ArgumentException("Moves count must be greater or equal to 3 and odd.");
+            }
+            moves = movesList;
         }
 
-        public GameResult GetGameResult(Move left, Move right)
+        public GameResult GetGameResult(Move move, Move otherMove)
         {
-            int leftIndex = GetMoveIndex(left);
-            int rightIndex = GetMoveIndex(right);
+            int leftIndex = GetMoveIndex(move);
+            int rightIndex = GetMoveIndex(otherMove);
             return GetGameResultByIndex(leftIndex, rightIndex);
         }
 
@@ -31,20 +36,35 @@
             return index;
         }
 
-        private GameResult GetGameResultByIndex(int leftIndex, int rightIndex)
+        private GameResult GetGameResultByIndex(int index, int otherIndex)
         {
-            GameResult result;
-            if (leftIndex - rightIndex == 1 || leftIndex + 1 == moves.Count && rightIndex == 0)
+            GameResult result = GameResult.Draw;
+            if (index != otherIndex)
             {
-                result = GameResult.Win;
-            }
-            else if (rightIndex - leftIndex == 1 || rightIndex + 1 == moves.Count && leftIndex == 0)
-            {
-                result = GameResult.Lose;
-            }
-            else
-            {
-                result = GameResult.Draw;
+                int beatingRange = (moves.Count - 1) / 2;
+                if (index < otherIndex)
+                {
+                    if (otherIndex <= index + beatingRange)
+                    {
+                        result = GameResult.Win;
+                    }
+                    else
+                    {
+                        result = GameResult.Lose;
+                    }
+                }
+                else
+                {
+                    beatingRange = beatingRange - moves.Count + index + 1;
+                    if (otherIndex < beatingRange)
+                    {
+                        result = GameResult.Win;
+                    }
+                    else
+                    {
+                        result = GameResult.Lose;
+                    }
+                }
             }
             return result;
         }

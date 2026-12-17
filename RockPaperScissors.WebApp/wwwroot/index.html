@@ -37,11 +37,14 @@
                         </div>
                         <div id="computerChoose" class="p-2">
                             <label>Computer move: </label>
-                            <div class="d-inline">later...</div>
+                            <div class="d-inline" id="computerMove">later...</div>
                         </div>
                     </div>
-                    <div class="d-flex justify-content-center mt-2">
-                        <button class="btn btn-primary">Play the game!</button>
+                    <div class="d-flex flex-column align-items-center mt-2 gap-3">
+                        <button class="btn btn-primary w-25" id="playGameButton">Play the game!</button>
+                        <div id="gameResultBlock" class="fw-bold"></div>
+                        <div id="computerCheaterBlock" class="h5 alert alert-danger m-0 p-1 d-none">Computer is a cheater!</div>
+                        <div id="computerFairPlayerBlock" class="h5 alert alert-primary m-0 p-1 d-none">Computer is a fair player</div>
                     </div>
                 </div>
                 <div id="rulesDiv" class="mt-4">
@@ -58,7 +61,7 @@
             </div>
         </main>
     </div>
-    <script src="/game.js"></script>
+    <script type="module" src="/game.js"></script>
     <script src="/tabs.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>

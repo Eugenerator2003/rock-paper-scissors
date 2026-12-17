@@ -15,8 +15,8 @@
         public override string ToString()
         {
             var str = $"Move: id = {Id}";
-            if (Name is null)
-                str += ",name = {Name}";
+            if (Name is not null)
+                str += $",name = {Name}";
             return str;
         }
 

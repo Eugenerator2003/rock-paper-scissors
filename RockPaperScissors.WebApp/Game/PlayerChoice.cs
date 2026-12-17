@@ -6,6 +6,7 @@
 
         public PlayerChoice(Move move)
         {
+            ArgumentNullException.ThrowIfNull(move);
             Move = move;
         }
 

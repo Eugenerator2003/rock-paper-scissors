@@ -2,7 +2,7 @@
 {
     public class GameSession
     {
-        public readonly Move BotMove;
+        public Move BotMove { get; }
 
         private readonly Bot bot;
 
@@ -10,6 +10,7 @@
 
         public GameSession(GameRules rules)
         {
+            ArgumentNullException.ThrowIfNull(rules);
             this.rules = rules;
             bot = new Bot(rules);
             BotMove = bot.MakeMove();

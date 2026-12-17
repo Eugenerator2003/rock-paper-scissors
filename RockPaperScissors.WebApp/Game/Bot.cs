@@ -6,6 +6,7 @@
 
         public Bot(GameRules rules)
         {
+            ArgumentNullException.ThrowIfNull(rules);
             moves = rules.GetMovesWithWinOrder().ToArray();
         }
 

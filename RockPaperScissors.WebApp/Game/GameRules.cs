@@ -6,6 +6,7 @@
 
         public GameRules(IEnumerable<Move> orderedMoves)
         {
+            ArgumentNullException.ThrowIfNull(orderedMoves);
             var movesList = orderedMoves.ToList();
             if (movesList.Count < 3 || movesList.Count % 2 != 1)
             {

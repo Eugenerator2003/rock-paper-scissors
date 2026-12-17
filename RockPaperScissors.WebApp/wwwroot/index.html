@@ -8,22 +8,50 @@
 </head>
 <body>
     <div class="container">
-        <nav class="navbar navbar-expand-lg bg-white border rounded-3 px-3 mt-2">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                <li class="nav-item">
-                    <button class="nav-link active" type="button" id="gameButton">Play the game!</button>
-                </li>
-                <li class="nav-item">
-                    <button class="nav-link" type="button" id="settingsButton">Settings</button>
-                </li>
-            </ul>
-            <div class="d-flex">
-                <button class="btn btn-secondary" id="askAiButton" type="button">Ask AI</button>
+        <div>
+            <div class="h2 mt-2 text-center">
+                Rock, Paper, Scissors Game
             </div>
-        </nav>
+            <nav class="navbar navbar-expand-lg bg-white border rounded-3 px-3 mt-2" id="navigation">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <button class="nav-link active" type="button" id="gameButton">Play the game!</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link" type="button" id="settingsButton">Settings</button>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <button class="btn btn-secondary" id="askAiButton" type="button">Ask AI</button>
+                </div>
+            </nav>
+        </div>
         <main class="p-3">
             <div id="gameTab">
-                <div>Game</div>
+                <div id="gameDiv" class="d-flex flex-column">
+                    <div id="chooseDiv" class="d-flex flex-row justify-content-center gap-5">
+                        <div id="playerChoose" class="p-2">
+                            <label for="movesSelect">Your move?</label>
+                            <select id="movesSelect" name="movesSelect">
+                            </select>
+                        </div>
+                        <div id="computerChoose" class="p-2">
+                            <label>Computer move: </label>
+                            <div class="d-inline">later...</div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-center mt-2">
+                        <button class="btn btn-primary">Play the game!</button>
+                    </div>
+                </div>
+                <div id="rulesDiv" class="mt-4">
+                    <div class="h4" style="text-align: justify">
+                        <b>Game rules:</b> you have to choose any move from the ones offered.
+                        Choosen move can beat only some amount of another moves located to the left from choosen.
+                        After choose you can see Computer choose and the game result. You will also be able to find out whether the computer cheated.
+                        You can learn and reorder beating order in the "Settings" tab.
+                    </div>
+                </div>
             </div>
             <div id="settingsTab" class="d-none">
                 <div>Settings</div>

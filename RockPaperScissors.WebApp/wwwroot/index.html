@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <div>
-            <div class="h2 mt-2 text-center">
+            <div class="h1 mt-5 mb-3 text-center">
                 Rock, Paper, Scissors Game
             </div>
             <nav class="navbar navbar-expand-lg bg-white border rounded-3 px-3 mt-2" id="navigation">
@@ -28,7 +28,7 @@
         </div>
         <main class="p-3">
             <div id="gameTab">
-                <div id="gameDiv" class="d-flex flex-column">
+                <div id="gameDiv" class="d-flex flex-column h5">
                     <div id="chooseDiv" class="d-flex flex-row justify-content-center gap-5">
                         <div id="playerChoose" class="p-2">
                             <label for="movesSelect">Your move?</label>
@@ -56,13 +56,18 @@
                     </div>
                 </div>
             </div>
-            <div id="settingsTab" class="d-none">
-                <div>Settings</div>
+            <div id="settingsTab" class="d-none h5">
+                <div class="p-2">
+                    <b>Hint:</b> every move can beat only half of those following behind. You can reoder and rename moves.
+                </div>
+                <div id="movesOrderBlock" class="p-2">
+
+                </div>
             </div>
         </main>
     </div>
     <script type="module" src="/game.js"></script>
     <script src="/tabs.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+    <!--<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>-->
 </body>
 </html>

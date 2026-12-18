@@ -58,7 +58,7 @@
             </div>
             <div id="settingsTab" class="d-none h5">
                 <div class="p-2">
-                    <b>Hint:</b> every move can beat only half of those following behind. You can reoder and rename moves.
+                    <b>Hint:</b> every move can beat only half of those following behind. You can reorder beating rule and add new or rename existing move.
                 </div>
                 <div class="p-2">
                     <button class="btn btn-success w-25" id="addNewMoveButton">Add new move</button>
@@ -67,6 +67,12 @@
 
                 </div>
             </div>
+            <dialog id="renameDialog" class="">
+                <input id="moveIdInput" type="text" hidden/>
+                <label for="moveNameInput">Rename a move title: </label>
+                <input id="moveNameInput" name="moveNameInput" type="text"/>
+                <button id="renameButton" class="btn btn-success">Change name</button>
+            </dialog>
         </main>
     </div>
     <script type="module" src="/game.js"></script>

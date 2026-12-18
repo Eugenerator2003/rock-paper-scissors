@@ -11,11 +11,15 @@ const computerCheaterBlock = document.getElementById("computerCheaterBlock");
 const computerFairPlayerBlock = document.getElementById("computerFairPlayerBlock");
 const movesOrderList = document.getElementById("movesOrderList");
 const addNewMoveButton = document.getElementById("addNewMoveButton");
-
+const renameDialog = document.getElementById("renameDialog");
+const moveNameInput = document.getElementById("moveNameInput");
+const moveIdInput = document.getElementById("moveIdInput");
+const renameButton = document.getElementById("renameButton");
 
 document.addEventListener("DOMContentLoaded", initMovesArray);
 addNewMoveButton.addEventListener("click", generateNewMove);
 playGameButton.addEventListener("click", playGame);
+renameButton.addEventListener("click", updateMoveName);
 
 let nextId = 1;
 let moves = [];
@@ -62,25 +66,44 @@ function addMoveToSelect(move) {
 }
 
 function addMoveToOrderList(move) {
-    let div = createMoveBlock(move);
-    addDeleteButton(div, move);
-    movesOrderList.appendChild(div);
+    let block = createListBlock(move);
+    appendNameBlock(block, move);
+    appendControlBlock(block, move);
+    movesOrderList.appendChild(block);
 }
 
-function createMoveBlock(move) {
+function createListBlock(move) {
+    let listBlock = document.createElement("div");
+    listBlock.className = "move-block d-flex justify-content-between"
+    listBlock.setAttribute("move-id", move.id);
+    return listBlock;
+}
+
+function appendNameBlock(listBlock, move) {
     let div = document.createElement("div");
     div.textContent = move.name;
-    div.className = "move-block d-flex justify-content-between";
-    let idAttr = document.createAttribute("move-id");
-    idAttr.value = move.id; 
-    let nameAttr = document.createAttribute("move-name");
-    nameAttr.value = move.name;
-    div.attributes.setNamedItem(idAttr);
-    div.attributes.setNamedItem(nameAttr);
-    return div;
+    listBlock.appendChild(div);
 }
 
-function addDeleteButton(div, move) {
+function appendControlBlock(listBlock, move) {
+    let div = document.createElement("div");
+    div.className = "d-flex gap-2";
+    appendRenameButton(div, move);
+    appendDeleteButton(div, move);
+    listBlock.appendChild(div);
+}
+
+function appendRenameButton(div, move) {
+    let deleteButton = document.createElement("button");
+    deleteButton.textContent = "Rename";
+    deleteButton.className = "btn btn-primary";
+    deleteButton.addEventListener("click", () => {
+        renameMove(move.id);
+    });
+    div.appendChild(deleteButton);
+}
+
+function appendDeleteButton(div, move) {
     let deleteButton = document.createElement("button");
     deleteButton.textContent = "X";
     deleteButton.className = "btn btn-danger";
@@ -94,7 +117,7 @@ function removeMove(id) {
     if (moves.length > 3) {
         moves = moves.filter(x => x.id != id);
         removeMoveFromSelect(id);
-        removeMoveFromOrderList(id);
+        removeMoveFromOrderBlock(id);
         if (moves.length % 2 != 0) {
             sendGameRules();
         }
@@ -113,7 +136,7 @@ function removeMoveFromSelect(id) {
     }
 }
 
-function removeMoveFromOrderList(id) {
+function removeMoveFromOrderBlock(id) {
     for (let b of movesOrderList.children) {
         if (b.attributes.getNamedItem("move-id").value == id) {
             movesOrderList.removeChild(b);
@@ -124,11 +147,57 @@ function removeMoveFromOrderList(id) {
 
 function generateNewMove() {
     addMove(faker.person.firstName());
-    console.log(moves.length);
+}
+
+function renameMove(id) {
+    let move = moves.filter(x => x.id == id)[0];
+    if (move) {
+        moveIdInput.value = id;
+        moveNameInput.value = move.name;
+        renameDialog.showModal();
+    }
+}
+
+function updateMoveName() {
+    let move = moves.find(x => x.id == moveIdInput.value)
+    if (!move) {
+        return;
+    }
+    let name = moveNameInput.value;
+    if (name.length < 3) {
+        window.alert("Entered move title is too short.");
+        return;
+    }
+    if (moves.some(x => x.id != move.id && x.name == name)) {
+        window.alert("Entered move title is not unique.");
+        return;
+    }
+    move.name = name;
+    updateOption(move);
+    updateOrderListBlock(move);
+    sendGameRules();
+    renameDialog.close();
+}
+
+function updateOption(move) {
+    for (let o of movesSelect.options) {
+        if (o.value == move.id) {
+            o.textContent = move.name;
+            break;
+        }
+    }
+}
+
+function updateOrderListBlock(move) {
+    for (let b of movesOrderList.children) {
+        if (b.attributes.getNamedItem("move-id").value == move.id) {
+            b.children[0].textContent = move.name;
+        }
+    }
 }
 
 async function sendGameRules() {
-    if (moves.length < 3 || moves % 2 == 0) {
+    if (moves.length < 3 || moves.length % 2 == 0) {
         return;
     }
     let data = {

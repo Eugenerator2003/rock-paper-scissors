@@ -20,8 +20,6 @@ namespace RockPaperScissors.WebApp.Services
         public AssistantAnswer AskQuestion(string systemPrompt, string userQuestion)
         {
             using var request = new HttpRequestMessage(HttpMethod.Post, ApiUrl);
-            request.Headers.Add("Content-Type", "application/json");
-            request.Headers.Add("Authorization", $"Bearer {apiKey}");
             var content = new
             {
                 model = ModelName,
@@ -33,18 +31,30 @@ namespace RockPaperScissors.WebApp.Services
                     new { role = "user", content = userQuestion }
                 }
             };
+            request.Headers.Add("Authorization", $"Bearer {apiKey}");
             request.Content = JsonContent.Create(content);
             var response = httpClient.Send(request);
             if (response.IsSuccessStatusCode)
             {
                 var jsonNode = JsonNode.Parse(response.Content.ReadAsStream());
-                var answer = jsonNode?["choices"]?["message"]?.GetValue<string>();
-                return new AssistantAnswer(IsSuccess: true, answer!);
+                var choices = jsonNode?["choices"];
+                var message = choices?[0]?["message"];
+                var ans = message?["content"]?.GetValue<string>();
+                var answer = jsonNode?["choices"]?[0]?["message"]?["content"]?.GetValue<string>();
+                if (answer is not null)
+                {
+                    return new AssistantAnswer(IsSuccess: true, answer);
+                }
+                else
+                {
+                    return new AssistantAnswer(IsSuccess: false, "Empty assistant answer.");
+                }
             }
             else
             {
                 return new AssistantAnswer(IsSuccess: false, "Error during chat with assistant. Try again later.");
-            };
+            }
+            ;
         }
 
         public void Dispose()

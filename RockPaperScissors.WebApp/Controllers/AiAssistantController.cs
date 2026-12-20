@@ -9,14 +9,14 @@ namespace RockPaperScissors.WebApp.Controllers
     [Route("api/[controller]/[action]")]
     public class AiAssistantController : ControllerBase
     {
-        private readonly ZaiAssistantService assistantService;
+        private readonly IAiAssistantService assistantService;
 
-        public AiAssistantController(ZaiAssistantService assistantService)
+        public AiAssistantController(IAiAssistantService assistantService)
         {
             this.assistantService = assistantService;
         }
 
-        [HttpGet]
+        [HttpPost]
         public ActionResult<AskQuestionResultDto> AskQuestion(AskQuestionDto dto)
         {
             if (dto is null)

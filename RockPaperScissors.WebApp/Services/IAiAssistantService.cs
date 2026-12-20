@@ -1,4 +1,6 @@
-﻿namespace RockPaperScissors.WebApp.Services
+﻿using RockPaperScissors.WebApp.Services.Results;
+
+namespace RockPaperScissors.WebApp.Services
 {
     public interface IAiAssistantService
     {

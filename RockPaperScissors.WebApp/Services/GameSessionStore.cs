@@ -1,4 +1,5 @@
 ﻿using RockPaperScissors.WebApp.Game;
+using RockPaperScissors.WebApp.Services.Results;
 using System.Collections.Concurrent;
 
 namespace RockPaperScissors.WebApp.Services

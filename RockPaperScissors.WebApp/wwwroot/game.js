@@ -23,6 +23,8 @@ const askButton = document.getElementById("askButton");
 const answerBlock = document.getElementById("answerBlock");
 const gameHmacBlock = document.getElementById("gameHmac");
 const computedHmacBlock = document.getElementById("computedHmac");
+const secretBlock = document.getElementById("secret");
+const calculatorLink = document.getElementById("calculatorLink");
 
 document.addEventListener("DOMContentLoaded", initMovesArray);
 addNewMoveButton.addEventListener("click", generateNewMove);
@@ -292,12 +294,22 @@ function isComputerCheating(move, secretMessage) {
     let str = move + secretMessage;
     let bytes = encoder.encode(str);
     let computedHmac = bytesToHex(sha3_256(bytes));
-    displayHmac(computedHmac, hmac);
+    displayHmac(move, secretMessage, computedHmac, hmac);
     return hmac != computedHmac;
 }
-function displayHmac(computedHmac, hmac) {
+function displayHmac(computerMove, secretKey, computedHmac, hmac) {
+    secretBlock.textContent = `Computer move is ${computerMove}. Secret key is ${secretKey}`;
     computedHmacBlock.textContent = `Computed HMAC: ${computedHmac}`;
     gameHmacBlock.textContent = `Game HMAC: ${hmac}`;
+    let a = document.createElement("a");
+    a.href = `https://emn178.github.io/online-tools/sha3_256.html?input=${computerMove + secretKey}&input_type=utf-8&output_type=hex`;
+    if (calculatorLink.firstChild) {
+        calculatorLink.removeChild(calculatorLink.firstChild);
+    }
+    a.setAttribute("target", "_blank");
+    a.setAttribute("rel", "noopener noreferrer");
+    a.textContent = "Click to check is computer a fair player"
+    calculatorLink.append(a);
 }
 
 function clearHmac() {

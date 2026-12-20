@@ -29,7 +29,7 @@
         <main class="p-3">
             <div id="gameTab">
                 <div id="gameDiv" class="d-flex flex-column h5">
-                    <div id="chooseDiv" class="d-flex flex-row justify-content-center gap-5">
+                    <div id="chooseDiv" class="d-flex flex-row justify-content-center align-items-center gap-5">
                         <div id="playerChoose" class="p-2">
                             <label for="movesSelect">Your move?</label>
                             <select id="movesSelect" name="movesSelect">
@@ -45,6 +45,8 @@
                         <div id="gameResultBlock" class="fw-bold"></div>
                         <div id="computerCheaterBlock" class="h5 alert alert-danger m-0 p-1 d-none">Computer is a cheater!</div>
                         <div id="computerFairPlayerBlock" class="h5 alert alert-primary m-0 p-1 d-none">Computer is a fair player</div>
+                        <div id="gameHmac" class="text-secondary"></div>
+                        <div id="computedHmac" class="text-secondary"></div>
                     </div>
                 </div>
                 <div id="rulesDiv" class="mt-4">
@@ -68,10 +70,24 @@
                 </div>
             </div>
             <dialog id="renameDialog" class="">
-                <input id="moveIdInput" type="text" hidden/>
+                <input id="moveIdInput" type="text" hidden />
                 <label for="moveNameInput">Rename a move title: </label>
-                <input id="moveNameInput" name="moveNameInput" type="text"/>
+                <input id="moveNameInput" name="moveNameInput" type="text" />
                 <button id="renameButton" class="btn btn-success">Change name</button>
+            </dialog>
+            <dialog id="assistantDialog" class="w-50">
+                <div class="d-flex flex-column w-100">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div>Type a question to AI assistant</div>
+                        <button id="closeAiButton" class="btn btn-danger">X</button>
+                    </div>
+                    <div class="d-flex align-items-center gap-1">
+                        <textarea id="questionInput" class="flex-grow-1 mb-2"></textarea>
+                        <button id="askButton" class="btn btn-success">Send</button>
+                    </div>
+                    <div id="answerBlock" class="">
+                    </div>
+                </div>
             </dialog>
         </main>
     </div>

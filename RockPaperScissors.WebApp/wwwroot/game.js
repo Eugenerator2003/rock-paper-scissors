@@ -15,11 +15,22 @@ const renameDialog = document.getElementById("renameDialog");
 const moveNameInput = document.getElementById("moveNameInput");
 const moveIdInput = document.getElementById("moveIdInput");
 const renameButton = document.getElementById("renameButton");
+const askAiButton = document.getElementById("askAiButton");
+const closeAiButton = document.getElementById("closeAiButton")
+const assistantDialog = document.getElementById("assistantDialog");
+const questionInput = document.getElementById("questionInput");
+const askButton = document.getElementById("askButton");
+const answerBlock = document.getElementById("answerBlock");
+const gameHmacBlock = document.getElementById("gameHmac");
+const computedHmacBlock = document.getElementById("computedHmac");
 
 document.addEventListener("DOMContentLoaded", initMovesArray);
 addNewMoveButton.addEventListener("click", generateNewMove);
 playGameButton.addEventListener("click", playGame);
 renameButton.addEventListener("click", updateMoveName);
+askAiButton.addEventListener("click", showAskAiDialog);
+closeAiButton.addEventListener("click", closeAskAiDialog);
+askButton.addEventListener("click", askQuestionToAi);
 
 let nextId = 1;
 let moves = [];
@@ -55,6 +66,7 @@ function addMove(name) {
     moves.push(move);
     addMoveToSelect(move);
     addMoveToOrderList(move);
+    clearHmac();
     nextId++;
 }
 
@@ -94,23 +106,23 @@ function appendControlBlock(listBlock, move) {
 }
 
 function appendRenameButton(div, move) {
-    let deleteButton = document.createElement("button");
-    deleteButton.textContent = "Rename";
-    deleteButton.className = "btn btn-primary";
-    deleteButton.addEventListener("click", () => {
+    let button = document.createElement("button");
+    button.textContent = "Rename";
+    button.className = "btn btn-primary";
+    button.addEventListener("click", () => {
         renameMove(move.id);
     });
-    div.appendChild(deleteButton);
+    div.appendChild(button);
 }
 
 function appendDeleteButton(div, move) {
-    let deleteButton = document.createElement("button");
-    deleteButton.textContent = "X";
-    deleteButton.className = "btn btn-danger";
-    deleteButton.addEventListener("click", () => {
+    let button = document.createElement("button");
+    button.textContent = "X";
+    button.className = "btn btn-danger";
+    button.addEventListener("click", () => {
         removeMove(move.id);
     });
-    div.appendChild(deleteButton);
+    div.appendChild(button);
 }
 
 function removeMove(id) {
@@ -176,6 +188,7 @@ function updateMoveName() {
     updateOption(move);
     updateOrderListBlock(move);
     sendGameRules();
+    clearHmac();
     renameDialog.close();
 }
 
@@ -194,6 +207,14 @@ function updateOrderListBlock(move) {
             b.children[0].textContent = move.name;
         }
     }
+}
+
+function showAskAiDialog() {
+    assistantDialog.showModal();
+}
+
+function closeAskAiDialog() {
+    assistantDialog.close();
 }
 
 async function sendGameRules() {
@@ -248,7 +269,6 @@ async function playGame() {
     });
     if (response.status == 200) {
         data = await response.json();
-        console.log(data);
         computerMove.textContent = data.botMove.name;
         gameResultBlock.textContent = `Game result is ${data.gameResult}`;
         if (isComputerCheating(data.botMove.name, data.secretKey)) {
@@ -272,5 +292,54 @@ function isComputerCheating(move, secretMessage) {
     let str = move + secretMessage;
     let bytes = encoder.encode(str);
     let computedHmac = bytesToHex(sha3_256(bytes));
+    displayHmac(computedHmac, hmac);
     return hmac != computedHmac;
+}
+function displayHmac(computedHmac, hmac) {
+    computedHmacBlock.textContent = `Computed HMAC: ${computedHmac}`;
+    gameHmacBlock.textContent = `Game HMAC: ${hmac}`;
+}
+
+function clearHmac() {
+    computedHmacBlock.textContent = "";
+    gameHmacBlock.textContent = "";
+}
+
+async function askQuestionToAi() {
+    let questionText = questionInput.value;
+    if (!questionText) {
+        window.alert("Empty answer input.")
+        return;
+    }
+    askButton.disabled = true;
+    let data = {
+        Moves: moves.map(x => ({ Id: x.id, Name: x.name })),
+        Question: questionText,
+    };
+    let response = await fetch("/api/aiAssistant/askQuestion", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+    });
+    if (response.status == 200) {
+        data = await response.json();
+        answerBlock.removeChild(answerBlock.firstChild);
+        questionInput.value = "";
+        addAnswerToBlock(answerBlock, data.message);
+    }
+    else {
+        window.alert("Request error. Can't ask ai assistant.");
+        console.log(await response.text());
+    }
+    askButton.disabled = false;
+}
+
+function addAnswerToBlock(block, answer) {
+    let div = document.createElement("div");
+    let answerDiv = document.createElement("div");
+    answerDiv.textContent = answer;
+    div.appendChild(answerDiv);
+    block.appendChild(div);
 }
